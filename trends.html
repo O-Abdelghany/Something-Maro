@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopolitical Predictor - Trend Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 lg:p-8 min-h-screen">
+    <div class="max-w-screen-2xl mx-auto">
+        <nav class="glass-panel mb-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="hidden md:flex items-center space-x-8 text-cyan-300">
+                        <a href="index.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Home</a>
+                        <a href="alerts.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Alerts Box</a>
+                        <a href="snapshot.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Global Snapshot</a>
+                        <a href="trends.html" class="text-cyan-100 text-glow transition-all duration-300">Trend Analysis</a>
+                        <a href="risk.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Risk Meter</a>
+                        <a href="report.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Detailed Report Page</a>
+                        <a href="sentiment.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Keyword & Topic</a>
+                        <a href="geo-analysis.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Satellite Geo - Analysis</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <header class="flex justify-between items-center mb-4 px-2">
+            <h1 class="text-2xl font-bold text-cyan-400">TREND ANALYSIS</h1>
+            <div id="datetime" class="text-sm text-cyan-300"></div>
+        </header>
+        <div class="header-line mb-6"></div>
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-10 lg:col-start-2">
+                <div class="glass-panel p-8">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4">Escalation Probability (48 Hours)</h2>
+                    <div class="relative h-96">
+                        <div class="absolute -left-8 top-0 bottom-10 flex flex-col justify-between text-xs text-cyan-300">
+                            <span>5</span><span>3</span><span>0</span>
+                        </div>
+                        <div class="absolute -bottom-6 left-0 right-0 flex justify-between text-xs text-cyan-300">
+                            <span>1h</span><span>6h</span><span>12h</span><span>24h</span><span>48h</span>
+                        </div>
+                        <svg class="absolute top-0 left-0 w-full h-full">
+                            <line x1="0" y1="0%" x2="100%" y2="0%" stroke="rgba(0, 255, 255, 0.1)"></line>
+                            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(0, 255, 255, 0.1)"></line>
+                            <line x1="0" y1="100%" x2="100%" y2="100%" stroke="rgba(0, 255, 255, 0.2)"></line>
+                        </svg>
+                        <svg viewBox="0 0 200 100" class="w-full h-full">
+                            <polyline fill="none" stroke="rgba(0, 255, 255, 0.15)" stroke-width="8" points="10,90 20,85 30,88 40,84 50,70 70,65 90,68 110,50 130,45 150,35 170,20 190,10" />
+                            <polyline class="chart-line" fill="none" stroke="#00ffff" stroke-width="2" points="10,90 20,85 30,88 40,84 50,70 70,65 90,68 110,50 130,45 150,35 170,20 190,10" />
+                        </svg>
+                    </div>
+                     <p class="text-center text-sm text-gray-300 mt-8">Cumulative indicators suggest increased instability. 78% confidence level. <span class="font-bold text-cyan-300">Take action.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" defer></script> 
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopolitical Predictor - Geo-Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 lg:p-8 min-h-screen">
+    <div class="max-w-screen-2xl mx-auto">
+        <nav class="glass-panel mb-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="hidden md:flex items-center space-x-8 text-cyan-300">
+                        <a href="index.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Home</a>
+                        <a href="alerts.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Alerts Box</a>
+                        <a href="snapshot.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Global Snapshot</a>
+                        <a href="trends.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Trend Analysis</a>
+                        <a href="risk.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Risk Meter</a>
+                        <a href="report.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Detailed Report Page</a>
+                        <a href="sentiment.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Keyword & Topic</a>
+                        <a href="geo-analysis.html" class="text-cyan-100 text-glow transition-all duration-300">Satellite Geo - Analysis</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <header class="flex justify-between items-center mb-4 px-2">
+            <h1 class="text-2xl font-bold text-cyan-400">SATELLITE & GEO-ANALYSIS</h1>
+            <div id="datetime" class="text-sm text-cyan-300"></div>
+        </header>
+        <div class="header-line mb-6"></div>
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12">
+                <div class="glass-panel p-2 h-[75vh] bg-cover bg-center relative" style="background-image: url(https://i.imgur.com/8Qp43F5.jpg);">
+                    <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+                        <div class="absolute w-40 h-24 border-2 border-cyan-400" style="top: 30%; left: 45%;">
+                            <span class="text-xs bg-black/50 text-cyan-300 p-1">NAVAL BASE</span>
+                        </div>
+                        <div class="absolute w-32 h-20 border-2 border-red-500" style="top: 60%; left: 55%;">
+                             <span class="text-xs bg-black/50 text-red-400 p-1">AIRFIELD</span>
+                        </div>
+                        <svg class="w-full h-full">
+                           <line x1="30%" y1="40%" x2="52%" y2="36%" stroke="#00ffff" stroke-width="1.5" stroke-dasharray="5 5"></line>
+                           <line x1="58%" y1="70%" x2="70%" y2="50%" stroke="#ff4d4d" stroke-width="1.5" stroke-dasharray="5 5"></line>
+                        </svg>
+                    </div>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center space-x-4 glass-panel p-2">
+                        <button class="text-cyan-300 text-2xl">&laquo;</button>
+                        <button class="text-cyan-300 text-3xl">&#9658;</button>
+                        <button class="text-cyan-300 text-2xl">&raquo;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" defer></script> 
+</body>
+</html>

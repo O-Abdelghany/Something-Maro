@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopolitical Predictor - Risk Meter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom style for grayscale map */
+        .map-landmasses.grayscale path {
+            fill: #2d3748; /* Corresponds to gray-700 */
+            stroke: #4a5568; /* Corresponds to gray-600 */
+        }
+    </style>
+</head>
+<body class="p-4 lg:p-8 min-h-screen">
+    <div class="max-w-screen-2xl mx-auto">
+        <nav class="glass-panel mb-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="hidden md:flex items-center space-x-8 text-cyan-300">
+                        <a href="index.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Home</a>
+                        <a href="alerts.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Alerts Box</a>
+                        <a href="snapshot.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Global Snapshot</a>
+                        <a href="trends.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Trend Analysis</a>
+                        <a href="risk.html" class="text-cyan-100 text-glow transition-all duration-300">Risk Meter</a>
+                        <a href="report.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Detailed Report Page</a>
+                        <a href="sentiment.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Keyword & Topic</a>
+                        <a href="geo-analysis.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Satellite Geo - Analysis</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <header class="flex justify-between items-center mb-4 px-2">
+            <h1 class="text-2xl font-bold text-cyan-400">RISK METER</h1>
+            <div id="datetime" class="text-sm text-cyan-300"></div>
+        </header>
+        <div class="header-line mb-6"></div>
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12">
+                <div class="glass-panel p-4 relative h-[70vh]">
+                     <div class="map-container">
+                        <svg class="map-landmasses grayscale" viewBox="0 0 1000 500">
+                             <path d="M80,80 Q150,60 250,70 Q350,80 420,120 Q450,160 460,200 Q470,240 460,280 Q440,320 400,350 Q360,380 300,390 Q240,395 180,385 Q120,370 80,340 Q50,300 40,250 Q45,200 60,150 Q70,120 80,80 Z" /> <path d="M180,280 Q220,270 260,280 Q290,310 300,350 Q295,390 280,430 Q250,460 210,470 Q170,465 140,430 Q120,390 130,350 Q140,310 160,280 Q170,270 180,280 Z" /> <path d="M480,120 Q520,110 560,120 Q580,140 570,160 Q550,180 520,190 Q490,185 480,165 Q475,145 480,120 Z" /> <path d="M480,180 Q520,170 560,180 Q580,210 570,260 Q560,310 550,360 Q530,410 500,430 Q470,440 440,430 Q410,410 400,360 Q390,310 400,260 Q420,210 440,180 Q460,170 480,180 Z" /> <path d="M560,100 Q660,90 760,110 Q820,140 850,180 Q870,220 860,260 Q840,300 780,320 Q720,330 660,320 Q600,300 560,260 Q540,220 550,180 Q560,140 560,100 Z" /> <path d="M750,350 Q800,340 850,350 Q870,370 850,390 Q800,400 750,390 Q730,370 750,350 Z" />
+                        </svg>
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96">
+                        <div class="glass-panel p-6 border-2 border-red-500/50">
+                            <h3 class="text-xl text-center font-bold text-red-400 mb-4">BORDER RESOURCE DISPUTE</h3>
+                            <ul class="space-y-3 text-gray-300">
+                                <li class="flex justify-between"><span>Parties Involved</span><span class="font-bold text-cyan-300">38.02%</span></li>
+                                <li class="flex justify-between"><span>Military Buildup</span><span class="font-bold text-cyan-300">263.1%</span></li>
+                                <li class="flex justify-between"><span>Start Date</span><span class="font-bold text-cyan-300">180.00</span></li>
+                                <li class="flex justify-between"><span>Potential Escalation</span><span class="font-bold text-cyan-300">10.8%</span></li>
+                                <li class="flex justify-between"><span>Latest Updates</span><span class="font-bold text-cyan-300">4.0%</span></li>
+                            </ul>
+                            <button class="w-full mt-6 bg-cyan-500/20 border border-cyan-500 text-cyan-300 py-2 rounded-lg hover:bg-cyan-500/40 transition-colors duration-300">
+                                View Full Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" defer></script> 
+</body>
+</html>

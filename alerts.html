@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopolitical Predictor - Alerts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 lg:p-8 min-h-screen">
+    <div class="max-w-screen-2xl mx-auto">
+        <nav class="glass-panel mb-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="hidden md:flex items-center space-x-8 text-cyan-300">
+                        <a href="index.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Home</a>
+                        <a href="alerts.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Alerts Box</a>
+                        <a href="snapshot.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Global Snapshot</a>
+                        <a href="trends.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Trend Analysis</a>
+                        <a href="risk.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Risk Meter</a>
+                        <a href="report.html" class="text-cyan-100 text-glow transition-all duration-300">Detailed Report Page</a>
+                        <a href="sentiment.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Keyword & Topic</a>
+                        <a href="geo-analysis.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Satellite Geo - Analysis</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <header class="flex justify-between items-center mb-4 px-2">
+            <h1 class="text-2xl font-bold text-cyan-400">ALERTS DASHBOARD</h1>
+            <div id="datetime" class="text-sm text-cyan-300"></div>
+        </header>
+        <div class="header-line mb-6"></div>
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12">
+                <div class="glass-panel p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="border border-red-500/30 p-4 rounded-lg bg-red-500/5">
+                            <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                SECURITY
+                            </h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="text-gray-300">Troop Buildup on Border X-7: <span class="font-bold text-red-400 float-right">+18%</span></li>
+                                <li class="text-gray-300">Naval Patrols Near Sector Y: <span class="font-bold text-yellow-400 float-right">+5%</span></li>
+                            </ul>
+                        </div>
+                        <div class="border border-yellow-500/30 p-4 rounded-lg bg-yellow-500/5">
+                            <h3 class="text-lg font-bold text-yellow-400 mb-3 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                                ECONOMIC
+                            </h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="text-gray-300">Oil Price Drop / Sanctions: <span class="font-bold text-green-400 float-right">-72%</span></li>
+                            </ul>
+                        </div>
+                        <div class="border border-blue-500/30 p-4 rounded-lg bg-blue-500/5">
+                            <h3 class="text-lg font-bold text-blue-400 mb-3 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                POLITICAL
+                            </h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="text-gray-300">Diplomatic Tensions Flare: <span class="font-bold text-green-400 float-right">-15%</span></li>
+                                <li class="text-gray-300">Border Water Dispute Escalation: <span class="font-bold text-yellow-400 float-right">+10%</span></li>
+                            </ul>
+                        </div>
+                        <div class="border border-green-500/30 p-4 rounded-lg bg-green-500/5">
+                            <h3 class="text-lg font-bold text-green-400 mb-3 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h1a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.884 5.338l.003.003 4.242 4.242.003.003-4.245 4.245m6.116-8.49l-4.242 4.242m0 0l4.242 4.242"></path></svg>
+                                ENVIRONMENTAL
+                            </h3>
+                             <ul class="space-y-2 text-sm">
+                                <li class="text-gray-300">Drought Threat in Agriculture: <span class="font-bold text-yellow-400 float-right">+4%</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" defer></script> 
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopolitical Predictor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 lg:p-8 min-h-screen">
+    <div class="max-w-screen-2xl mx-auto">
+        <nav class="glass-panel mb-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="hidden md:flex items-center space-x-8 text-cyan-300">
+                        <a href="index.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Home</a>
+                        <a href="alerts.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Alerts Box</a>
+                        <a href="snapshot.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Global Snapshot</a>
+                        <a href="trends.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Trend Analysis</a>
+                        <a href="risk.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Risk Meter</a>
+                        <a href="report.html" class="text-cyan-100 text-glow transition-all duration-300">Detailed Report Page</a>
+                        <a href="sentiment.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Keyword & Topic</a>
+                        <a href="geo-analysis.html" class="hover:text-cyan-100 hover:text-glow transition-all duration-300">Satellite Geo - Analysis</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-4 px-2">
+            <h1 class="text-2xl font-bold text-cyan-400">GEOPOLITICAL PREDICTOR</h1>
+            <div id="datetime" class="text-sm text-cyan-300"></div>
+        </header>
+        <div class="header-line mb-6"></div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-12 gap-6">
+
+            <!-- Left Panel -->
+            <div class="col-span-12 lg:col-span-3 space-y-6">
+                <!-- Criticality Gauge -->
+                <div class="glass-panel p-4 h-64 flex flex-col items-center justify-center">
+                    <div class="progress-circle" style="--progress-value: 331.2deg;"> <!-- 360 * 0.92 -->
+                        <div class="relative text-center">
+                            <div id="critical-percent" class="text-4xl font-bold text-red-500 text-glow-critical">0%</div>
+                            <div class="text-red-400 font-semibold">CRITICAL</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Alerts Panel -->
+                <div class="glass-panel p-6">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4">ALERTS</h2>
+                    <ul class="space-y-4 text-sm">
+                        <li class="space-y-2">
+                            <h3 class="font-bold text-cyan-300">BOX</h3>
+                            <p class="text-gray-300 pl-4 border-l-2 border-red-500">SECURITY: Troop Buildup on Boedax Border X [HIGH]</p>
+                            <p class="text-gray-300 pl-4 border-l-2 border-red-500">S102: Troop Buildup on Border (OIL) [-8%]</p>
+                        </li>
+                        <li class="space-y-2">
+                            <h3 class="font-bold text-cyan-300">ECONOMIC</h3>
+                            <p class="text-gray-300 pl-4 border-l-2 border-yellow-500">Commodity Price (F): Wheat [-6.6%]</p>
+                        </li>
+                        <li class="space-y-2">
+                            <h3 class="font-bold text-cyan-300">POLITICAL</h3>
+                            <p class="text-gray-300 pl-4 border-l-2 border-blue-500">Water Scarcity Dispute</p>
+                        </li>
+                        <li class="space-y-2">
+                            <h3 class="font-bold text-cyan-300">ENVIRONMENTAL</h3>
+                            <p class="text-gray-300 pl-4 border-l-2 border-green-500">Drought Conditions Worsen</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Center Panel (Map & Feed) -->
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+                <!-- Map -->
+                <div class="glass-panel p-4 relative h-[30rem] lg:h-auto lg:flex-1">
+                    <div class="map-container">
+                        <!-- Map Landmasses -->
+                        <svg class="map-landmasses" viewBox="0 0 1000 500">
+                            <!-- North America -->
+                            <path d="M80,80 Q150,60 250,70 Q350,80 420,120 Q450,160 460,200 Q470,240 460,280 Q440,320 400,350 Q360,380 300,390 Q240,395 180,385 Q120,370 80,340 Q50,300 40,250 Q45,200 60,150 Q70,120 80,80 Z" />
+                            
+                            <!-- South America -->
+                            <path d="M180,280 Q220,270 260,280 Q290,310 300,350 Q295,390 280,430 Q250,460 210,470 Q170,465 140,430 Q120,390 130,350 Q140,310 160,280 Q170,270 180,280 Z" />
+                            
+                            <!-- Europe -->
+                            <path d="M480,120 Q520,110 560,120 Q580,140 570,160 Q550,180 520,190 Q490,185 480,165 Q475,145 480,120 Z" />
+                            
+                            <!-- Africa -->
+                            <path d="M480,180 Q520,170 560,180 Q580,210 570,260 Q560,310 550,360 Q530,410 500,430 Q470,440 440,430 Q410,410 400,360 Q390,310 400,260 Q420,210 440,180 Q460,170 480,180 Z" />
+                            
+                            <!-- Asia -->
+                            <path d="M560,100 Q660,90 760,110 Q820,140 850,180 Q870,220 860,260 Q840,300 780,320 Q720,330 660,320 Q600,300 560,260 Q540,220 550,180 Q560,140 560,100 Z" />
+                            
+                            <!-- Australia -->
+                            <path d="M750,350 Q800,340 850,350 Q870,370 850,390 Q800,400 750,390 Q730,370 750,350 Z" />
+                            
+                            <!-- Additional realistic landmasses -->
+                            <!-- Greenland -->
+                            <path d="M280,40 Q330,30 380,40 Q400,60 380,80 Q330,90 280,80 Q260,60 280,40 Z" />
+                            
+                            <!-- Middle East -->
+                            <path d="M520,200 Q560,190 600,200 Q620,220 600,240 Q560,250 520,240 Q500,220 520,200 Z" />
+                            
+                            <!-- India -->
+                            <path d="M650,240 Q700,230 750,240 Q770,270 750,300 Q700,310 650,300 Q630,270 650,240 Z" />
+                            
+                            <!-- Japan -->
+                            <path d="M850,200 Q870,190 890,200 Q900,220 890,240 Q870,250 850,240 Q840,220 850,200 Z" />
+                            
+                            <!-- Russia (Northern part) -->
+                            <path d="M600,60 Q700,50 800,60 Q850,80 840,120 Q820,140 780,150 Q740,155 700,150 Q660,140 640,120 Q620,100 630,80 Q640,70 600,60 Z" />
+                        </svg>
+                        
+                        <!-- Threat Markers positioned exactly like reference image -->
+                        <!-- North America (Eastern US) -->
+                        <div class="map-dot" style="top: 22%; left: 18%;"></div>
+                        
+                        <!-- South America (Northern Brazil) -->
+                        <div class="map-dot" style="top: 42%; left: 25%;"></div>
+                        
+                        <!-- South America (Southern Brazil) -->
+                        <div class="map-dot" style="top: 52%; left: 27%;"></div>
+                        
+                        <!-- Europe (Southern Europe) -->
+                        <div class="map-dot" style="top: 26%; left: 50%;"></div>
+                        
+                        <!-- North Africa -->
+                        <div class="map-dot" style="top: 28%; left: 52%;"></div>
+                        
+                        <!-- Middle East -->
+                        <div class="map-dot" style="top: 32%; left: 58%;"></div>
+                        
+                        <!-- Central Asia/Russia -->
+                        <div class="map-dot" style="top: 20%; left: 68%;"></div>
+                        
+                        <!-- East Asia -->
+                        <div class="map-dot" style="top: 22%; left: 78%;"></div>
+                        
+                        <!-- Additional threat marker in Russia (North) -->
+                        <div class="map-dot" style="top: 15%; left: 72%;"></div>
+                        
+                        <!-- Connection Lines matching reference image -->
+                        <svg class="map-connections">
+                            <!-- North America to Europe -->
+                            <line x1="18%" y1="22%" x2="50%" y2="26%" stroke="rgba(255, 255, 255, 0.8)" stroke-width="1.5" stroke-dasharray="3 3" />
+                            
+                            <!-- Europe to Middle East -->
+                            <line x1="50%" y1="26%" x2="58%" y2="32%" stroke="rgba(255, 255, 255, 0.8)" stroke-width="1.5" stroke-dasharray="3 3" />
+                            
+                            <!-- Middle East to Central Asia -->
+                            <line x1="58%" y1="32%" x2="68%" y2="20%" stroke="rgba(255, 255, 255, 0.8)" stroke-width="1.5" stroke-dasharray="3 3" />
+                            
+                            <!-- Central Asia to East Asia -->
+                            <line x1="68%" y1="20%" x2="78%" y2="22%" stroke="rgba(255, 255, 255, 0.8)" stroke-width="1.5" stroke-dasharray="3 3" />
+                            
+                            <!-- North Africa to Central Asia -->
+                            <line x1="52%" y1="28%" x2="68%" y2="20%" stroke="rgba(255, 255, 255, 0.7)" stroke-width="1.2" stroke-dasharray="4 4" />
+                            
+                            <!-- Brazil North to South -->
+                            <line x1="25%" y1="42%" x2="27%" y2="52%" stroke="rgba(255, 255, 255, 0.8)" stroke-width="1.5" stroke-dasharray="3 3" />
+                            
+                            <!-- Cross-continental connections -->
+                            <line x1="18%" y1="22%" x2="25%" y2="42%" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1" stroke-dasharray="5 5" />
+                            <line x1="52%" y1="28%" x2="27%" y2="52%" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1" stroke-dasharray="5 5" />
+                            
+                            <!-- Russia connections -->
+                            <line x1="72%" y1="15%" x2="68%" y2="20%" stroke="rgba(255, 255, 255, 0.7)" stroke-width="1.2" stroke-dasharray="4 4" />
+                        </svg>
+                    </div>
+                </div>
+                <!-- Activity Feed -->
+                <div class="glass-panel p-4 h-40 overflow-hidden">
+                    <h2 class="text-lg font-bold text-cyan-400 mb-2">ACTIVITY FEED</h2>
+                    <div class="activity-feed-content text-xs text-gray-300">
+                        <p>UNGUJA NAVAL MOVEMENT IN STRAIT OF HORMUZ +12.4% RISK - 14:30 GMT</p>
+                        <p>CYBER ATTACK ON CRITICAL INFRASTRUCTURE X DETECTED - 14:25 GMT</p>
+                        <p>DIPLOMATIC ON CRITICAL MPRISTRB - JAN 10, COUNTRY B CONATIII XMI, XB01 B</p>
+                        <p>ECONOMIC SHIFT DETECTED IN SECTOR 7G - 14:15 GMT</p>
+                        <p>SATELLITE ANOMALY OVER PACIFIC REGION - 14:10 GMT</p>
+                        <p>RESOURCE SHORTAGE ALERT: REGION DELTA - 14:05 GMT</p>
+                        <!-- Duplicate content for seamless scroll -->
+                        <p class="mt-4">UNGUJA NAVAL MOVEMENT IN STRAIT OF HORMUZ +12.4% RISK - 14:30 GMT</p>
+                        <p>CYBER ATTACK ON CRITICAL INFRASTRUCTURE X DETECTED - 14:25 GMT</p>
+                        <p>DIPLOMATIC ON CRITICAL MPRISTRB - JAN 10, COUNTRY B CONATIII XMI, XB01 B</p>
+                        <p>ECONOMIC SHIFT DETECTED IN SECTOR 7G - 14:15 GMT</p>
+                        <p>SATELLITE ANOMALY OVER PACIFIC REGION - 14:10 GMT</p>
+                        <p>RESOURCE SHORTAGE ALERT: REGION DELTA - 14:05 GMT</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="col-span-12 lg:col-span-3 space-y-6">
+                 <!-- Global Snapshot -->
+                <div class="glass-panel p-6">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4">GLOBAL SNAPSHOT</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-300">Market Volatility:</p>
+                            <p class="text-lg font-bold text-red-500">HIGH <span class="text-sm">(+7.2%)</span></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-300">Diplomatic Tension:</p>
+                            <p class="text-lg font-bold text-yellow-400">ELEVATED <span class="text-sm">(+4.5%)</span></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-300">Cyber Threat Level:</p>
+                            <p class="text-lg font-bold text-red-500">SEVERE</p>
+                        </div>
+                    </div>
+                </div>
+                
+                 <!-- Chart Panel -->
+                <div class="glass-panel p-6">
+                    <svg viewBox="0 0 200 100" class="w-full h-full">
+                        <polyline fill="none" stroke="rgba(255, 77, 77, 0.2)" stroke-width="8" points="10,80 40,60 70,70 100,40 130,50 160,20 190,30" />
+                        <polyline class="chart-line" fill="none" stroke="#ff4d4d" stroke-width="2" points="10,80 40,60 70,70 100,40 130,50 160,20 190,30" />
+                    </svg>
+                </div>
+                
+                <!-- Trends Analysis -->
+                <div class="glass-panel p-6">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4">TRENDS ANALYSIS</h2>
+                    <p class="text-sm text-gray-300">Cumulative indicators suggest increased instability. All evidence based > 90%.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js" defer></script> 
+</body>
+</html>
